@@ -1,49 +1,49 @@
 # NutriQA
 
-NutriQA es una página web y una app móvil que guían a las personas en temas de nutrición y salud. La idea es ayudar a cada usuario a entender qué come, cuánto necesita y cómo mejorar sus hábitos, con recomendaciones claras y un seguimiento sencillo de su progreso.
+NutriQA is a website and mobile app that guide people in nutrition and health. The goal is to help each user understand what they eat, how much they need, and how to improve their habits, with clear recommendations and simple progress tracking.
 
-> **Estado:** el proyecto está en sus inicios. Todavía no hay código; este README describe hacia dónde vamos.
+> **Status:** the project is just getting started. There is no code yet; this README describes where we're headed.
 
-## Funcionalidades planeadas
+## Planned features
 
-Todas estas funciones están **planeadas** y aún no están implementadas.
+All of these features are **planned** and not implemented yet.
 
-- [ ] **Perfil personal:** edad, peso, altura, nivel de actividad, objetivos (bajar, mantener o subir de peso) y preferencias o restricciones alimentarias.
-- [ ] **Calorías y macros:** cálculo de las calorías diarias recomendadas y de la distribución de proteínas, carbohidratos y grasas según el perfil.
-- [ ] **Planes de comidas:** sugerencias de menús y recetas adaptadas a los objetivos y preferencias del usuario.
-- [ ] **Seguimiento:** registro de comidas, peso y hábitos, con gráficas para ver el progreso en el tiempo.
+- [ ] **Personal profile:** age, weight, height, activity level, goals (lose, maintain, or gain weight), and dietary preferences or restrictions.
+- [ ] **Calories and macros:** recommended daily calories and protein, carbohydrate, and fat breakdown based on the profile.
+- [ ] **Meal plans:** menu and recipe suggestions tailored to the user's goals and preferences.
+- [ ] **Tracking:** log meals, weight, and habits, with charts to see progress over time.
 
-## Stack tecnológico
+## Tech stack
 
-El proyecto será un **monorepo en TypeScript** con estas partes:
+The project will be a **TypeScript monorepo** with these parts:
 
-| Parte | Tecnología |
+| Part | Technology |
 | --- | --- |
 | Web | [Next.js](https://nextjs.org/) |
-| App móvil (iOS y Android) | [Expo](https://expo.dev/) / React Native |
-| Backend | Node.js o [Supabase](https://supabase.com/) (por decidir) |
+| Mobile app (iOS and Android) | [Expo](https://expo.dev/) / React Native |
+| Backend | Node.js or [Supabase](https://supabase.com/) (to be decided) |
 
-## Requisitos previos
+## Prerequisites
 
-Para trabajar en el proyecto (en Mac, desde la terminal) necesitas:
+To work on the project (on a Mac, from the terminal) you need:
 
-- **Node.js LTS.** Puedes instalarlo con [Homebrew](https://brew.sh/):
+- **Node.js LTS.** You can install it with [Homebrew](https://brew.sh/):
   ```bash
   brew install node
-  node -v   # verifica la versión
+  node -v   # check the version
   ```
-- **Git** (viene con las herramientas de línea de comandos de Xcode, o con `brew install git`).
-- **Expo Go** en tu teléfono, desde la App Store o Google Play, para probar la app móvil.
+- **Git** (included with the Xcode Command Line Tools, or via `brew install git`).
+- **Expo Go** on your phone, from the App Store or Google Play, to test the mobile app.
 
-## Primeros pasos
+## Getting started
 
 ```bash
 git clone https://github.com/manfredmontero/nutriqa.git
 cd nutriqa
 ```
 
-Las instrucciones para instalar dependencias y levantar la web y la app se agregarán aquí cuando exista el código.
+Instructions for installing dependencies and running the web and mobile apps will be added here once the code exists.
 
-## Aviso médico
+## Medical disclaimer
 
-NutriQA ofrece información general con fines educativos y **no sustituye el consejo, diagnóstico ni tratamiento de un médico, nutricionista u otro profesional de la salud**. Antes de hacer cambios importantes en tu alimentación, actividad física o tratamiento, especialmente si tienes alguna condición médica, estás embarazada o tomas medicamentos, consulta con un profesional calificado.
+NutriQA provides general information for educational purposes and **is not a substitute for advice, diagnosis, or treatment from a doctor, dietitian, or other health professional**. Before making significant changes to your diet, physical activity, or treatment, especially if you have a medical condition, are pregnant, or take medication, consult a qualified professional.
