@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "NutriQA",
+    "slug": "nutriqa",
+    "scheme": "nutriqa",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "ios": { "bundleIdentifier": "com.nutriqa.app" },
+    "android": { "package": "com.nutriqa.app" },
+    "plugins": ["expo-router"]
+  }
+}

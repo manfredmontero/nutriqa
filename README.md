@@ -2,7 +2,7 @@
 
 NutriQA is a website and mobile app that guide people in nutrition and health. The goal is to help each user understand what they eat, how much they need, and how to improve their habits, with clear recommendations and simple progress tracking.
 
-> **Status:** the project is just getting started. There is no code yet; this README describes where we're headed.
+> **Status:** early setup. The monorepo structure and test tooling are in place; the features below are not built yet.
 
 ## Planned features
 
@@ -17,17 +17,18 @@ All of these features are **planned** and not implemented yet.
 
 The project will be a **TypeScript monorepo** with these parts:
 
-| Part | Technology |
-| --- | --- |
-| Web | [Next.js](https://nextjs.org/) |
-| Mobile app (iOS and Android) | [Expo](https://expo.dev/) / React Native |
-| Backend | Node.js or [Supabase](https://supabase.com/) (to be decided) |
+| Part                         | Technology                                                   |
+| ---------------------------- | ------------------------------------------------------------ |
+| Web                          | [Next.js](https://nextjs.org/)                               |
+| Mobile app (iOS and Android) | [Expo](https://expo.dev/) / React Native                     |
+| Backend                      | Node.js or [Supabase](https://supabase.com/) (to be decided) |
 
 ## Prerequisites
 
 To work on the project (on a Mac, from the terminal) you need:
 
-- **Node.js LTS.** You can install it with [Homebrew](https://brew.sh/):
+- **Node.js 22 or newer.** You can install it with [Homebrew](https://brew.sh/):
+
   ```bash
   brew install node
   node -v   # check the version
@@ -40,9 +41,34 @@ To work on the project (on a Mac, from the terminal) you need:
 ```bash
 git clone https://github.com/manfredmontero/nutriqa.git
 cd nutriqa
+corepack enable          # activates pnpm (version pinned in package.json)
+pnpm install
 ```
 
-Instructions for installing dependencies and running the web and mobile apps will be added here once the code exists.
+| Command                             | What it does                                                        |
+| ----------------------------------- | ------------------------------------------------------------------- |
+| `pnpm dev`                          | Start the web (http://localhost:3000) and mobile (Expo) dev servers |
+| `pnpm --filter @nutriqa/web dev`    | Start only the website                                              |
+| `pnpm --filter @nutriqa/mobile dev` | Start only the mobile app (scan the QR code with Expo Go)           |
+| `pnpm lint` / `pnpm format`         | Check / fix code style with Biome                                   |
+| `pnpm typecheck`                    | Type-check every package                                            |
+| `pnpm test`                         | Run all unit and component tests                                    |
+| `pnpm test:e2e:web`                 | Run Playwright browser tests                                        |
+| `pnpm test:e2e:mobile`              | Run Maestro mobile flows (needs a simulator)                        |
+
+## Project structure
+
+```
+apps/
+  web/          Next.js website
+  mobile/       Expo / React Native app
+packages/
+  core/         Shared business logic (nutrition calculations), no UI
+  tsconfig/     Shared TypeScript settings
+docs/           Project documentation (see docs/testing.md)
+```
+
+See [docs/testing.md](docs/testing.md) for the testing strategy.
 
 ## Medical disclaimer
 
