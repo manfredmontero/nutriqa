@@ -1,0 +1,18 @@
+# Maestro flow: runs against a dev build or Expo Go on a simulator/emulator.
+# Run with: pnpm test:e2e:mobile  (from the repo root)
+appId: com.nutriqa.app
+---
+- launchApp
+- assertVisible: "NutriQA"
+- tapOn:
+    id: "weight-input"
+- inputText: "70"
+- tapOn:
+    id: "height-input"
+- inputText: "175"
+- hideKeyboard
+- tapOn:
+    id: "calculate-button"
+- assertVisible:
+    id: "bmi-result"
+    text: "Your BMI is 22.9 (normal)"
