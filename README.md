@@ -21,7 +21,7 @@ The project will be a **TypeScript monorepo** with these parts:
 | ---------------------------- | ------------------------------------------------------------ |
 | Web                          | [Next.js](https://nextjs.org/)                               |
 | Mobile app (iOS and Android) | [Expo](https://expo.dev/) / React Native                     |
-| Backend                      | Node.js or [Supabase](https://supabase.com/) (to be decided) |
+| Backend                      | [Supabase](https://supabase.com/) (Postgres, Auth, REST API) |
 
 ## Prerequisites
 
@@ -34,6 +34,7 @@ To work on the project (on a Mac, from the terminal) you need:
   node -v   # check the version
   ```
 - **Git** (included with the Xcode Command Line Tools, or via `brew install git`).
+- **Docker Desktop** for the local database ([download for Mac](https://www.docker.com/products/docker-desktop/)). See [docs/database.md](docs/database.md).
 - **Expo Go** on your phone, from the App Store or Google Play, to test the mobile app.
 
 ## Getting started
@@ -55,6 +56,10 @@ pnpm install
 | `pnpm test`                         | Run all unit and component tests                                    |
 | `pnpm test:e2e:web`                 | Run Playwright browser tests                                        |
 | `pnpm test:e2e:mobile`              | Run Maestro mobile flows (needs a simulator)                        |
+| `pnpm db:start` / `pnpm db:stop`    | Start / stop the local Supabase database (needs Docker running)     |
+| `pnpm db:reset`                     | Rebuild the local database from migrations and seed data            |
+| `pnpm test:db`                      | Run database tests (pgTAP): schema and row level security           |
+| `pnpm test:db:integration`          | Run the typed client against the local database                     |
 
 ## Project structure
 
@@ -64,11 +69,13 @@ apps/
   mobile/       Expo / React Native app
 packages/
   core/         Shared business logic (nutrition calculations), no UI
+  db/           Typed Supabase client and queries, shared by web and mobile
   tsconfig/     Shared TypeScript settings
-docs/           Project documentation (see docs/testing.md)
+supabase/       Database: config, migrations (schema), seed data, pgTAP tests
+docs/           Project documentation
 ```
 
-See [docs/testing.md](docs/testing.md) for the testing strategy.
+See [docs/testing.md](docs/testing.md) for the testing strategy and [docs/database.md](docs/database.md) for the database.
 
 ## Medical disclaimer
 
